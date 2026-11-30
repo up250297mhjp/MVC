@@ -5,9 +5,9 @@ from pathlib import Path
 # Add the project root so this file can also be run directly.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from src.mvc.models.product import Product
+from src.models.product import Product
 from src.config import get_db_config
-from src.mvc.repositories.database import Database
+from src.repositories.database import Database
 
 COLUMNS = "productID, description, price, stock"
 
@@ -84,10 +84,10 @@ class ProductRepository:
             return None
         #return self._to_employee(row) # No importa el orden 
         return Product(
-            row["productID"],
             row["description"],
             row["price"],
             row["stock"],
+            row["productID"],
         ) # El orden en base al Model
 
     #5
@@ -113,10 +113,10 @@ WHERE description LIKE %s
     @staticmethod
     def _to_product(row: dict) -> Product:
         return Product(        # No importa el orden de los atributos
-            productID=row["productID"],
+            product_id=row["productID"],
             description=row["description"],
             price=row["price"],
-            stock=["stock"],
+            stock=row["stock"],
         )
 
 
