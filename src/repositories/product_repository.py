@@ -5,9 +5,9 @@ from pathlib import Path
 # Add the project root so this file can also be run directly.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from src.models.product import Product
+from src.mvc.models.product import Product
 from src.config import get_db_config
-from src.repositories.database import Database
+from src.mvc.repositories.database import Database
 
 COLUMNS = "productID, description, price, stock"
 
