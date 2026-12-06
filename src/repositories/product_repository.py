@@ -3,11 +3,11 @@ import pandas as pd
 
 from pathlib import Path
 # Add the project root so this file can also be run directly.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from src.mvc.models.product import Product
+from src.models.product import Product
 from src.config import get_db_config
-from src.mvc.repositories.database import Database
+from src.repositories.database import Database
 
 COLUMNS = "productID, description, price, stock"
 

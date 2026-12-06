@@ -40,25 +40,24 @@ class Order:
             raise ValueError("El stock no puede ser negativo")
 
 
-def _to_product(row: dict) -> Product:
-    return Product(
-        productID=row["productID"],
-        description=row["description"],
-        price=row["price"],
-        stock=row["stock"],
+def _to_order(row: dict) -> Order:
+    return Order(
+        order_id=row["orderID"],
+        employeeID=row["employeeID"],
+        order_date=row["order_date"],
     )
 
 
 def main() -> None:
     datos = {"description": "Coca", "price": 20, "productID": 1, "stock": 0}
-    a1 = _to_product(datos)
+    a1 = _to_order(datos)
     print(a1)
-    print(type(a1))  # Product
+    print(type(a1))  # order
 
-    a2 = Product("Pepsi", 18, 0, 2)
+    a2 = Order(2, date.today(), 1)
     print(a2)
 
-    a3 = Product("Coca", 20, 0, 1)
+    a3 = Order(1, date.today(), 2)
 
     print(a1 == a2)  # False
     print(a1 == a3)  # True
