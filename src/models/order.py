@@ -10,13 +10,6 @@ class Order:
     order_date: date
     order_id: int | None = None  #TODO None = todavía no se guarda en la base de datos
 
-    def __init__(self,employeeID: int, order_date: date, orderID: int) -> None:
-        # Acepta tanto productID (de la BD) como product_id (de Python)
-        self.order_id = orderID
-        self.employeeID = employeeID
-        self.order_date = order_date
-        self.__post_init__()
-
     def __post_init__(self) -> None:
         self.description = str(self.description).strip()
         if not self.description:

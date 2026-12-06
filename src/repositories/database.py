@@ -2,11 +2,11 @@ import os, sys
 from pathlib import Path
 
 # Add the project root so this file can also be run directly.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 # sys.path.append(os.getcwd())
 
 from src.config import get_db_config
-from src.mvc.models.employee import Employee
+from src.models.employee import Employee
 
 import pandas as pd
 import mysql.connector
